@@ -1,0 +1,244 @@
+/* Dashboard.css */
+
+.dash-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* space-y-6 */
+}
+
+/* --- Layout Gridleri --- */
+.dash-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) { .dash-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .dash-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.dash-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) { .dash-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.dash-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 1024px) { .dash-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* --- Genel Kart Yapısı --- */
+.dash-card {
+  padding: 1.5rem;
+  border-radius: 1.5rem; /* rounded-3xl */
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s, background-color 0.2s;
+}
+.dash-card.dark { background-color: #0f172a; border-color: #1e293b; }
+
+.dash-card.clickable { cursor: pointer; }
+.dash-card.clickable:hover { transform: scale(1.05); }
+
+/* --- Üst Özet Kartlarının İç Stilleri --- */
+.card-top-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.icon-box {
+  padding: 0.875rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Dinamik İkon Renkleri */
+.icon-box.primary { background-color: rgba(59, 130, 246, 0.1); color: #3b82f6; border-color: rgba(59, 130, 246, 0.2); }
+.icon-box.success { background-color: rgba(16, 185, 129, 0.1); color: #10b981; border-color: rgba(16, 185, 129, 0.2); }
+.icon-box.warning { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; border-color: rgba(245, 158, 11, 0.2); }
+.icon-box.danger { background-color: rgba(244, 63, 94, 0.1); color: #f43f5e; border-color: rgba(244, 63, 94, 0.2); }
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+/* Envanter Mini Blokları */
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-size: 10px;
+  font-weight: 700;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+}
+.inventory-grid.dark { border-color: #1e293b; color: #cbd5e1; }
+
+.inventory-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.375rem;
+  border-radius: 0.75rem;
+  background-color: rgba(100, 116, 139, 0.05);
+  cursor: pointer;
+  transition: background-color 0.2s;
+  text-align: center;
+}
+.inventory-item:hover { background-color: rgba(100, 116, 139, 0.1); }
+.inventory-icon { color: #6366f1; margin-bottom: 0.25rem; }
+
+/* Erişilebilirlik Alt Butonları */
+.access-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+}
+.access-footer.dark { border-color: #1e293b; }
+
+.access-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  border: 1px solid transparent;
+}
+.access-btn:hover { opacity: 0.8; }
+.access-btn.up { background-color: #ecfdf5; }
+.access-btn.up.dark { background-color: rgba(16, 185, 129, 0.05); border-color: rgba(16, 185, 129, 0.1); }
+.access-btn.down { background-color: #fff1f2; }
+.access-btn.down.dark { background-color: rgba(244, 63, 94, 0.05); border-color: rgba(244, 63, 94, 0.1); }
+
+/* Progress Bar (Ağ Skoru ve Portlar) */
+.progress-container { width: 100%; height: 0.375rem; border-radius: 9999px; background-color: rgba(100, 116, 139, 0.2); }
+.progress-fill { height: 100%; border-radius: 9999px; transition: width 0.5s ease; }
+.progress-fill.success { background-color: #10b981; }
+.progress-fill.warning { background-color: #f59e0b; }
+.progress-fill.danger { background-color: #f43f5e; }
+
+/* --- Bölüm Başlıkları (Section Titles) --- */
+.section-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+.section-title-icon { margin-right: 0.5rem; color: #6366f1; }
+.section-title-icon.dark { color: #818cf8; }
+
+/* --- Bloklara Göre Cihazlar --- */
+.block-card {
+  border-radius: 1.5rem;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+}
+.block-card.dark { background-color: #0f172a; border-color: #1e293b; }
+
+.block-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  color: #4338ca;
+  background-color: #f8fafc;
+}
+.block-header:hover { opacity: 0.8; }
+.block-header.dark { border-color: #1e293b; background-color: rgba(30, 41, 59, 0.3); color: #818cf8; }
+
+.device-list-item {
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-bottom: 1px solid #f1f5f9;
+}
+.device-list-item:last-child { border-bottom: none; }
+.device-list-item:hover { background-color: rgba(100, 116, 139, 0.05); }
+.device-list-item.dark { border-color: #1e293b; }
+
+.score-badge {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+}
+.score-badge.success { background-color: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); color: #10b981; }
+.score-badge.warning { background-color: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+.score-badge.danger { background-color: rgba(244, 63, 94, 0.1); border-color: rgba(244, 63, 94, 0.2); color: #f43f5e; }
+
+/* --- Alt Kısım: Alarmlar ve Gecikme --- */
+.alarm-item {
+  padding: 1rem;
+  border-radius: 1rem;
+  border-left: 4px solid #64748b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.alarm-item:hover { transform: scale(1.01); }
+.alarm-item.dark { background-color: rgba(30, 41, 59, 0.5); border-color: #334155; }
+.alarm-item.active { border-left-color: #f43f5e; }
+
+.latency-table { width: 100%; text-align: left; border-collapse: collapse; }
+.latency-tbody { font-size: 0.875rem; background-color: rgba(248, 250, 252, 0.5); }
+.latency-tbody.dark { background-color: rgba(30, 41, 59, 0.3); }
+
+.latency-row { transition: background-color 0.2s; cursor: pointer; border-bottom: 1px solid #e2e8f0; }
+.latency-row:last-child { border-bottom: none; }
+.latency-row:hover { background-color: #f1f5f9; }
+.latency-row.dark { border-color: #1e293b; }
+.latency-row.dark:hover { background-color: #334155; }
+
+.latency-badge {
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+.latency-badge.high { background-color: rgba(244, 63, 94, 0.1); color: #f43f5e; }
+.latency-badge.medium { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+.latency-badge.low { background-color: rgba(16, 185, 129, 0.1); color: #10b981; }

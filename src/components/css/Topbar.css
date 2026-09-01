@@ -1,0 +1,161 @@
+/* Topbar.css */
+
+/* --- Ana Kapsayıcı (Header) --- */
+.topbar-container {
+  padding: 1rem; /* p-4 */
+  border-bottom: 1px solid #e2e8f0; /* border-slate-200 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff; /* bg-white */
+  color: #1e293b; /* text-slate-800 */
+  transition: all 0.3s ease;
+}
+
+.topbar-container.dark {
+  background-color: #0f172a; /* bg-[#0f172a] */
+  border-color: #1e293b; /* border-slate-800 */
+  color: #ffffff;
+}
+
+/* --- Sol Kısım: Sayfa Başlığı --- */
+.topbar-title {
+  font-weight: 900; /* font-black */
+  font-size: 1.25rem; /* text-xl */
+  letter-spacing: 0.025em; /* tracking-wide */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* gap-3 */
+}
+
+.topbar-title-text {
+  color: #1e293b; /* text-slate-800 */
+}
+.topbar-title-text.dark {
+  color: #f1f5f9; /* text-slate-100 */
+}
+
+/* --- Sağ Kısım: Araç Çubuğu (Butonlar) --- */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* gap-4 */
+  position: relative;
+}
+
+/* Standart Buton Görünümü */
+.topbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* gap-2 */
+  padding: 0.5rem; /* p-2 */
+  border-radius: 0.75rem; /* rounded-xl */
+  border: 1px solid #e2e8f0; /* border-slate-200 */
+  background-color: #f1f5f9; /* bg-slate-100 */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.topbar-btn.dark {
+  background-color: #1e293b; /* bg-slate-800 */
+  border-color: #334155; /* border-slate-700 */
+}
+
+/* Çan (Bildirim) Butonu Özel Renkleri */
+.btn-bell {
+  position: relative;
+  color: #f43f5e; /* text-rose-500 */
+}
+.btn-bell:hover { background-color: #fff1f2; /* hover:bg-rose-50 */ }
+
+.btn-bell.dark { color: #fb7185; /* text-rose-400 */ }
+.btn-bell.dark:hover { background-color: #334155; /* hover:bg-slate-700 */ }
+
+/* Çan Üzerindeki Kırmızı Nokta (Indicator) */
+.bell-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.625rem; /* w-2.5 */
+  height: 0.625rem; /* h-2.5 */
+  background-color: #f43f5e; /* bg-rose-500 */
+  border-radius: 9999px;
+  border: 2px solid #ffffff; /* border-white */
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.bell-indicator.dark { border-color: #1e293b; /* dark:border-slate-800 */ }
+
+/* Tema Değiştirme Butonu Özel Renkleri */
+.btn-theme { color: #475569; /* text-slate-600 */ }
+.btn-theme.dark { color: #fbbf24; /* text-amber-400 */ }
+
+/* Kullanıcı Profil Butonu Özel Renkleri */
+.btn-user:hover { background-color: #e2e8f0; /* hover:bg-slate-200 */ }
+.btn-user.dark:hover { background-color: #334155; /* hover:bg-slate-700 */ }
+
+.user-name {
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 700; /* font-bold */
+}
+@media (max-width: 768px) {
+  .user-name { display: none; /* hidden md:block (Mobilde gizle) */ }
+}
+
+/* --- Kullanıcı Açılır Menüsü (Dropdown) --- */
+.dropdown-menu {
+  position: absolute;
+  top: 100%; /* top-full */
+  right: 0;
+  margin-top: 0.75rem; /* mt-3 */
+  width: 16rem; /* w-64 */
+  border-radius: 1rem; /* rounded-2xl */
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* shadow-2xl */
+  overflow: hidden;
+  z-index: 50;
+  animation: slideInFromTop 0.2s ease-out forwards;
+}
+
+.dropdown-menu.dark {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+@keyframes slideInFromTop {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-header {
+  padding: 1.25rem; /* p-5 */
+  border-bottom: 1px solid #f1f5f9; /* border-slate-100 */
+  background-color: #f8fafc; /* bg-slate-50 */
+}
+.dropdown-header.dark {
+  border-color: #334155;
+  background-color: rgba(15, 23, 42, 0.5); /* bg-slate-900/50 */
+}
+
+.dropdown-name { font-weight: 700; margin: 0; }
+.dropdown-email {
+  font-size: 0.75rem; /* text-xs */
+  margin-top: 0.25rem;
+  opacity: 0.7;
+}
+
+.dropdown-btn-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* gap-3 */
+  padding: 1rem; /* p-4 */
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 700;
+  color: #f43f5e; /* text-rose-500 */
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.dropdown-btn-logout:hover { background-color: #fff1f2; /* hover:bg-rose-50 */ }
+.dropdown-btn-logout.dark:hover { background-color: rgba(51, 65, 85, 0.5); /* hover:bg-slate-700/50 */ }

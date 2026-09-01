@@ -1,0 +1,130 @@
+/* MetrikGrafigi.css */
+
+/* --- Başlık Alanı --- */
+.mg-header {
+  font-size: 11px; /* text-[11px] */
+  font-weight: 700; /* font-bold */
+  color: #94a3b8; /* text-slate-400 */
+  text-transform: uppercase;
+  letter-spacing: 0.05em; /* tracking-wider */
+  margin-bottom: 0.5rem; /* mb-2 */
+  display: flex;
+  justify-content: space-between;
+}
+
+.mg-current-value {
+  font-weight: 900;
+}
+
+/* --- Grafik Ana Konteyneri --- */
+.mg-container {
+  height: 8rem; /* h-32 */
+  width: 100%;
+  display: flex;
+  background-color: rgba(100, 116, 139, 0.05); /* bg-slate-500/5 */
+  border-radius: 1rem; /* rounded-2xl */
+  border: 1px dashed rgba(100, 116, 139, 0.3); /* border-slate-500/30 */
+  padding: 0.5rem; /* p-2 */
+  position: relative;
+}
+
+/* --- Y Ekseni (Sol Taraftaki Değerler) --- */
+.mg-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 9px; /* text-[9px] */
+  font-weight: 900; /* font-black */
+  color: #64748b; /* text-slate-500 */
+  padding-right: 0.5rem; /* pr-2 */
+  padding-bottom: 1.25rem; /* pb-5 (X eksenine yer açmak için) */
+}
+
+/* --- Çizim Alanı (SVG Konteyneri) --- */
+.mg-chart-area {
+  flex: 1;
+  position: relative;
+  cursor: crosshair;
+}
+
+.mg-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* SVG İçi Çizgi ve Dolgu Efektleri */
+.mg-chart-fill {
+  transition: all 0.3s ease;
+}
+
+.mg-chart-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: all 0.3s ease;
+}
+
+/* --- X Ekseni (Alt Taraftaki Zamanlar) --- */
+.mg-x-axis {
+  position: absolute;
+  bottom: -1.25rem; /* -bottom-5 */
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px; /* text-[9px] */
+  font-weight: 900; /* font-black */
+  color: #64748b; /* text-slate-500 */
+  font-family: monospace; /* font-mono */
+}
+
+/* --- Fare İle Üzerine Gelindiğinde Çıkan Nokta (Hover Dot) --- */
+.mg-hover-dot {
+  position: absolute;
+  width: 0.625rem; /* w-2.5 */
+  height: 0.625rem; /* h-2.5 */
+  background-color: white;
+  border-radius: 9999px; /* rounded-full */
+  z-index: 10;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: all 75ms ease;
+}
+
+/* --- Bilgi Balonu (Tooltip) --- */
+.mg-tooltip {
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, -100%);
+  margin-bottom: 0.75rem; /* mb-3 */
+  font-size: 10px; /* text-[10px] */
+  font-weight: 700; /* font-bold */
+  padding: 0.375rem 0.75rem; /* py-1.5 px-3 */
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-xl */
+  white-space: nowrap;
+  z-index: 20;
+  pointer-events: none;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.mg-tooltip.dark {
+  background-color: #1e293b; /* bg-slate-800 */
+  border-color: #334155; /* border-slate-700 */
+  color: #ffffff;
+}
+
+.mg-tooltip-content {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 0.25rem; /* space-y-1 */
+}
+
+.mg-tooltip-time {
+  color: #94a3b8; /* text-slate-400 */
+}

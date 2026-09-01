@@ -1,0 +1,226 @@
+/* HataKaydiModal.css */
+
+/* Arka Plan ve Ortalama */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(2, 6, 23, 0.8); /* bg-slate-950/80 */
+  backdrop-filter: blur(4px);
+}
+
+/* Modal Ana Kutusu */
+.hk-container {
+  width: 100%;
+  max-width: 32rem; /* max-w-lg */
+  border-radius: 1.5rem; /* rounded-3xl */
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+  animation: modalZoomIn 0.2s ease-out forwards;
+}
+
+.hk-container.dark {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #ffffff;
+}
+
+@keyframes modalZoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Başlık (Header) */
+.hk-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f8fafc;
+}
+
+.hk-header.dark {
+  background-color: #0f172a;
+  border-color: #334155;
+}
+
+/* Başlık İkonu (Dinamik Renkler) */
+.hk-icon {
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+}
+.hk-icon.critical { background-color: rgba(244, 63, 94, 0.1); color: #f43f5e; }
+.hk-icon.warning { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+
+.hk-title {
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+/* Başlık Aksiyon Butonları */
+.hk-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* space-x-1 */
+}
+
+.hk-btn-icon {
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+}
+.hk-btn-icon.delete:hover { color: #f43f5e; background-color: rgba(244, 63, 94, 0.1); }
+.hk-btn-icon.close:hover { color: #334155; }
+.dark .hk-btn-icon.close:hover { color: #cbd5e1; }
+
+/* İçerik (Body) */
+.hk-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* space-y-4 */
+}
+
+/* Özet Bilgi Kartı */
+.hk-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #f1f5f9;
+  background-color: #f8fafc;
+}
+.hk-card.dark {
+  background-color: rgba(15, 23, 42, 0.5); /* bg-slate-900/50 */
+  border-color: #1e293b;
+}
+
+.hk-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.hk-row:last-child { margin-bottom: 0; }
+
+.hk-label {
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+/* Değer Formatları */
+.hk-val-link {
+  font-weight: 900;
+  color: #6366f1;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.hk-val-link:hover { text-decoration: underline; }
+
+.hk-val-mono {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* Dinamik Renkli Metinler ve Rozetler (Badge) */
+.hk-badge {
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  text-transform: uppercase;
+}
+.hk-badge.critical { background-color: #f43f5e; color: white; }
+.hk-badge.warning { background-color: #f59e0b; color: #0f172a; }
+
+.hk-status {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hk-status.active { color: #f43f5e; }
+.hk-status.resolved { color: #10b981; }
+
+/* Mesaj ve Çözüm Kutuları */
+.hk-box-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.hk-msg-box {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #334155;
+  line-height: 1.625;
+}
+.hk-msg-box.dark { background-color: #0f172a; border-color: #334155; color: #cbd5e1; }
+
+.hk-sol-box {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid #a7f3d0;
+  background-color: #ecfdf5;
+  color: #047857;
+  line-height: 1.625;
+}
+.hk-sol-box.dark {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+/* Alarmı Çözme Butonu */
+.hk-btn-resolve {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #059669; /* emerald-600 */
+  color: white;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s;
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+}
+.hk-btn-resolve:hover { background-color: #047857; /* emerald-700 */ }

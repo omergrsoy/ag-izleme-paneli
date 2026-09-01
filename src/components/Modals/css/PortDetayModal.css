@@ -1,0 +1,256 @@
+/* PortDetayModal.css */
+
+/* --- Ana Kapsayıcılar --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.port-modal-container {
+  width: 100%;
+  max-width: 42rem; /* max-w-2xl */
+  border-radius: 1.5rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  max-height: 95vh;
+  overflow: hidden;
+  animation: modalZoomIn 0.2s ease-out forwards;
+}
+
+.port-modal-container.dark {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #ffffff;
+}
+
+@keyframes modalZoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Başlık (Header) Alanı --- */
+.port-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f8fafc;
+}
+
+.port-header.dark {
+  background-color: #0f172a;
+  border-color: #334155;
+}
+
+.port-header-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.port-icon-wrapper {
+  padding: 0.75rem;
+  border-radius: 1rem;
+  color: white;
+}
+.port-icon-wrapper.active { background-color: #6366f1; }
+.port-icon-wrapper.inactive { background-color: #f43f5e; animation: pulse 2s infinite; }
+
+.port-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.port-subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.port-subtitle:hover { color: #818cf8; text-decoration: underline; }
+
+.modal-close-btn {
+  background-color: rgba(100, 116, 139, 0.1);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s;
+  display: flex;
+}
+.modal-close-btn:hover { background-color: #f43f5e; color: white; }
+
+/* --- İçerik (Body) Alanı --- */
+.port-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Bölüm Başlıkları */
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.section-title.indigo { color: #6366f1; }
+.section-title.slate { color: #94a3b8; }
+
+/* Kutular (Card) */
+.port-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+.port-card.dark { background-color: #0f172a; border-color: #334155; }
+
+/* Form ve Grid Yapıları */
+.port-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+.port-grid-2.disabled { opacity: 0.6; pointer-events: none; }
+
+.input-label {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.port-input {
+  width: 100%;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  outline: none;
+  background-color: #ffffff;
+  color: inherit;
+  transition: border-color 0.2s;
+}
+.port-input.dark { background-color: #1e293b; border-color: #334155; color: #ffffff; }
+
+/* Özel VLAN Input Grubu */
+.vlan-group {
+  display: flex;
+}
+.vlan-prefix {
+  padding: 0.625rem;
+  border: 1px solid #cbd5e1;
+  border-right: none;
+  border-radius: 0.5rem 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  background-color: #f1f5f9;
+}
+.vlan-prefix.dark { background-color: #1e293b; border-color: #334155; }
+.vlan-input {
+  width: 100%;
+  padding: 0.625rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  outline: none;
+}
+.vlan-input.dark { background-color: #1e293b; border-color: #334155; color: #ffffff; }
+
+/* Aksiyon Butonları (PoE & Reset) */
+.action-buttons {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.btn-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  cursor: pointer;
+  gap: 0.375rem;
+  border: 1px solid transparent;
+}
+.btn-poe.on { background-color: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: #10b981; }
+.btn-poe.on:hover { background-color: rgba(16, 185, 129, 0.2); }
+.btn-poe.off { background-color: rgba(244, 63, 94, 0.1); border-color: rgba(244, 63, 94, 0.3); color: #f43f5e; }
+.btn-poe.off:hover { background-color: rgba(244, 63, 94, 0.2); }
+
+.btn-reset { background-color: #e2e8f0; color: #d97706; }
+.btn-reset:hover { background-color: #cbd5e1; }
+.btn-reset.dark { background-color: #1e293b; color: #fbbf24; }
+.btn-reset.dark:hover { background-color: #334155; }
+
+/* Mac Adresi ve Durum Kutu Stilleri */
+.info-box {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+}
+.info-box.dark { background-color: #0f172a; border-color: #334155; }
+.info-val-mono { font-family: monospace; font-weight: 700; color: #818cf8; }
+.info-val-status { font-weight: 900; }
+.info-val-status.active { color: #10b981; }
+.info-val-status.inactive { color: #f43f5e; }
+
+/* Trafik Barları (Progress Bars) */
+.traffic-row { margin-bottom: 1rem; }
+.traffic-stats { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.25rem; }
+.rx-val { color: #10b981; }
+.tx-val { color: #6366f1; }
+
+.progress-bg { width: 100%; height: 0.375rem; border-radius: 9999px; background-color: rgba(100, 116, 139, 0.2); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 9999px; transition: width 0.5s ease; }
+.progress-fill.rx { background-color: #10b981; }
+.progress-fill.tx { background-color: #6366f1; }
+
+.error-row {
+  padding-top: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(100, 116, 139, 0.2);
+  margin-top: 1rem;
+}
+.error-val { font-weight: 900; transition: color 0.2s; }
+.error-val.danger { color: #f43f5e; }
+.error-val.safe { color: #10b981; }

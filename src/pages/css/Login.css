@@ -1,0 +1,153 @@
+/* Login.css */
+
+/* --- Ana Sayfa Kapsayıcısı --- */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, color 0.3s;
+  background-color: #f1f5f9; /* bg-slate-100 */
+  color: #1e293b; /* text-slate-800 */
+  position: relative;
+}
+
+.login-container.dark {
+  background-color: #0b1120; /* bg-[#0b1120] */
+  color: #f1f5f9; /* text-slate-100 */
+}
+
+/* --- Sağ Üst Tema Butonu --- */
+.theme-toggle-wrapper {
+  position: absolute;
+  top: 1.5rem; /* top-6 */
+  right: 1.5rem; /* right-6 */
+}
+
+.btn-theme-toggle {
+  padding: 0.5rem; /* p-2 */
+  border-radius: 0.75rem; /* rounded-xl */
+  border: 1px solid #e2e8f0; /* border-slate-200 */
+  background-color: #ffffff; /* bg-white */
+  color: #475569; /* text-slate-600 */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-theme-toggle.dark {
+  background-color: #1e293b; /* bg-slate-800 */
+  border-color: #334155; /* border-slate-700 */
+  color: #fbbf24; /* text-amber-400 */
+}
+
+/* --- Form Kutusu --- */
+.login-form-box {
+  width: 100%;
+  max-width: 28rem; /* max-w-md */
+  padding: 2rem; /* p-8 */
+  border-radius: 1.5rem; /* rounded-3xl */
+  border: 1px solid #e2e8f0; /* border-slate-200 */
+  background-color: #ffffff; /* bg-white */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* shadow-2xl */
+  transition: all 0.3s ease;
+}
+
+.login-form-box.dark {
+  background-color: #0f172a; /* bg-[#0f172a] */
+  border-color: #1e293b; /* border-slate-800 */
+}
+
+/* --- Logo ve Başlık Alanı --- */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem; /* mb-8 */
+}
+
+.login-logo {
+  background-color: #4f46e5; /* bg-indigo-600 */
+  padding: 1rem; /* p-4 */
+  border-radius: 1rem; /* rounded-2xl */
+  color: white;
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3); /* shadow-indigo-500/30 */
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.login-title {
+  font-size: 1.5rem; /* text-2xl */
+  font-weight: 900; /* font-black */
+  letter-spacing: -0.025em; /* tracking-tight */
+  text-align: center;
+  margin: 0;
+}
+
+.login-subtitle {
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  color: #94a3b8; /* text-slate-400 */
+  margin-top: 0.25rem; /* mt-1 */
+  text-transform: uppercase;
+  letter-spacing: 0.1em; /* tracking-widest */
+}
+
+/* --- Form Elemanları (İnputlar) --- */
+.login-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* space-y-5 */
+}
+
+.input-label {
+  display: block;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700; /* font-bold */
+  color: #94a3b8; /* text-slate-400 */
+  text-transform: uppercase;
+  letter-spacing: 0.05em; /* tracking-wider */
+  margin-bottom: 0.5rem; /* mb-2 */
+}
+
+.login-input {
+  width: 100%;
+  padding: 0.875rem; /* p-3.5 */
+  border-radius: 0.75rem; /* rounded-xl */
+  border: 1px solid #e2e8f0; /* border-slate-200 */
+  background-color: #f8fafc; /* bg-slate-50 */
+  color: #1e293b; /* text-slate-800 */
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.login-input:focus {
+  box-shadow: 0 0 0 2px #6366f1; /* focus:ring-2 focus:ring-indigo-500 */
+}
+
+.login-input.dark {
+  background-color: #0f172a; /* bg-slate-900 */
+  border-color: #334155; /* border-slate-700 */
+  color: #ffffff; /* text-white */
+}
+
+/* --- Giriş Butonu --- */
+.btn-login {
+  width: 100%;
+  margin-top: 1rem; /* mt-4 */
+  padding: 1rem; /* py-4 */
+  background-color: #4f46e5; /* bg-indigo-600 */
+  color: white;
+  border-radius: 0.75rem; /* rounded-xl */
+  font-weight: 700; /* font-bold */
+  letter-spacing: 0.025em; /* tracking-wide */
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.2); /* shadow-indigo-600/20 */
+  transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+  background-color: #4338ca; /* hover:bg-indigo-700 */
+  transform: translateY(-0.125rem); /* hover:-translate-y-0.5 */
+}

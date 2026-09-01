@@ -1,0 +1,234 @@
+/* Yedekler.css */
+
+.yedekler-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* space-y-6 */
+}
+
+/* --- Üst Başlık ve Yeni Yedek Butonu Alanı --- */
+.yedekler-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.yedekler-baslik {
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 900; /* font-black */
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.yedekler-baslik-ikon {
+  margin-right: 0.5rem; /* mr-2 */
+  color: #6366f1; /* text-indigo-500 */
+}
+
+.btn-yeni-yedek {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 1rem; /* px-4 py-2.5 */
+  border-radius: 0.75rem; /* rounded-xl */
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700; /* font-bold */
+  color: white;
+  background-color: #4f46e5; /* bg-indigo-600 */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-yeni-yedek:hover:not(:disabled) {
+  background-color: #4338ca; /* hover:bg-indigo-700 */
+}
+.btn-yeni-yedek:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  background-color: #475569; /* bg-slate-600 */
+}
+
+/* --- Stajyer Yetki Uyarısı --- */
+.stajyer-uyari {
+  margin-bottom: 1rem; /* mb-4 */
+  padding: 1rem; /* p-4 */
+  border-radius: 0.75rem; /* rounded-xl */
+  background-color: rgba(245, 158, 11, 0.1); /* bg-amber-500/10 */
+  border: 1px solid rgba(245, 158, 11, 0.2); /* border-amber-500/20 */
+  color: #f59e0b; /* text-amber-500 */
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700; /* font-bold */
+  display: flex;
+  align-items: center;
+}
+.stajyer-uyari-ikon {
+  margin-right: 0.5rem; /* mr-2 */
+}
+
+/* --- Tablo Kapsayıcısı --- */
+.tablo-kapsayici {
+  border-radius: 1.5rem; /* rounded-3xl */
+  border: 1px solid #e2e8f0; /* border-slate-200 */
+  overflow: hidden;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  background-color: #ffffff; /* bg-white */
+}
+.tablo-kapsayici.dark {
+  background-color: #0f172a; /* bg-[#0f172a] */
+  border-color: #1e293b; /* border-slate-800 */
+}
+
+.yedek-tablosu {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+/* Tablo Başlığı (Thead) */
+.tablo-baslik-satiri {
+  font-size: 11px; /* text-[11px] */
+  font-weight: 900; /* font-black */
+  border-bottom: 1px solid #e2e8f0; /* border-slate-200 */
+  background-color: #f8fafc; /* bg-slate-50 */
+  color: #64748b; /* text-slate-500 */
+}
+.tablo-baslik-satiri.dark {
+  background-color: #0f172a; /* bg-slate-900 */
+  border-color: #1e293b; /* border-slate-800 */
+  color: #94a3b8; /* text-slate-400 */
+}
+
+.tablo-th {
+  padding: 1.25rem; /* p-5 */
+  letter-spacing: 0.1em; /* tracking-widest */
+}
+.th-sag {
+  text-align: right;
+}
+
+/* Tablo Gövdesi (Tbody) */
+.tablo-govde {
+  font-size: 0.875rem; /* text-sm */
+}
+.tablo-govde tr {
+  transition: background-color 0.2s;
+}
+.tablo-govde tr:hover {
+  background-color: rgba(100, 116, 139, 0.05); /* hover:bg-slate-500/5 */
+}
+.tablo-govde.dark {
+  /* divide-y mantığı için border */
+}
+.tablo-govde.dark tr {
+  border-bottom: 1px solid #1e293b; /* divide-slate-800 */
+}
+.tablo-govde:not(.dark) tr {
+  border-bottom: 1px solid #f1f5f9; /* divide-slate-100 */
+}
+.tablo-govde tr:last-child {
+  border-bottom: none;
+}
+
+/* Hücreler (TD) */
+.td-standart {
+  padding: 1.25rem; /* p-5 */
+}
+.td-tarih {
+  padding: 1.25rem;
+  font-family: monospace;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700; /* font-bold */
+}
+.td-boyut {
+  padding: 1.25rem;
+  font-size: 0.75rem; /* text-xs */
+  color: #94a3b8; /* text-slate-400 */
+  font-weight: 700; /* font-bold */
+}
+.td-durum {
+  padding: 1.25rem;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 900; /* font-black */
+  color: #10b981; /* text-emerald-500 */
+}
+
+/* Tip Rozeti (Badge) */
+.tip-badge {
+  padding: 0.25rem 0.5rem; /* px-2 py-1 */
+  border-radius: 0.375rem; /* rounded-md */
+  font-weight: 700; /* font-bold */
+  font-size: 0.75rem; /* text-xs */
+}
+.tip-badge.manuel {
+  background-color: rgba(99, 102, 241, 0.1); /* bg-indigo-500/10 */
+  color: #6366f1; /* text-indigo-500 */
+}
+.tip-badge.otomatik {
+  background-color: rgba(16, 185, 129, 0.1); /* bg-emerald-500/10 */
+  color: #10b981; /* text-emerald-500 */
+}
+
+/* İşlem Butonları Hücresi */
+.islemler-hucresi {
+  padding: 1.25rem;
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem; /* space-x-2 */
+  align-items: center;
+}
+
+.btn-geri-yukle {
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  border-radius: 0.5rem; /* rounded-lg */
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 700; /* font-bold */
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-geri-yukle:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  background-color: rgba(100, 116, 139, 0.1);
+  color: #64748b;
+}
+.btn-geri-yukle:not(:disabled) {
+  background-color: rgba(245, 158, 11, 0.1); /* bg-amber-500/10 */
+  color: #f59e0b; /* text-amber-500 */
+}
+.btn-geri-yukle:not(:disabled):hover {
+  background-color: #d97706; /* hover:bg-amber-600 */
+  color: white;
+}
+
+.btn-yedek-sil {
+  padding: 0.5rem; /* p-2 */
+  border-radius: 0.5rem; /* rounded-lg */
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-yedek-sil:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  background: none;
+  color: #64748b;
+}
+.btn-yedek-sil:not(:disabled) {
+  background-color: rgba(244, 63, 94, 0.1); /* bg-rose-500/10 */
+  color: #f43f5e; /* text-rose-500 */
+}
+.btn-yedek-sil:not(:disabled):hover {
+  background-color: #e11d48; /* hover:bg-rose-600 */
+  color: white;
+}
+
+.bos-liste-td {
+  padding: 2rem;
+  text-align: center;
+  color: #64748b; /* text-slate-500 */
+  font-weight: 700;
+}

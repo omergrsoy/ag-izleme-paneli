@@ -1,0 +1,50 @@
+/* CihazEkleModal.css */
+
+/* Arka Plan ve Ortalama */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(2, 6, 23, 0.8); /* bg-slate-950/80 */
+  backdrop-filter: blur(4px); /* backdrop-blur-sm */
+}
+
+/* Modal Ana Kutusu */
+.modal-container {
+  width: 100%;
+  max-width: 32rem; /* max-w-lg */
+  padding: 2rem; /* p-8 */
+  border-radius: 1.5rem; /* rounded-3xl */
+  border: 1px solid #e2e8f0; /* border-slate-200 */
+  background-color: #ffffff; /* bg-white */
+  color: #1e293b; /* text-slate-800 */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* shadow-2xl */
+  animation: modalZoomIn 0.2s ease-out forwards;
+}
+
+.modal-container.dark {
+  background-color: #0f172a; /* bg-[#0f172a] */
+  border-color: #334155; /* border-slate-700 */
+  color: #ffffff; /* text-white */
+}
+
+@keyframes modalZoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Başlık Alanı */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem; /* mb-6 */
+}
+
+.modal-title {
+  display: flex;
+}
