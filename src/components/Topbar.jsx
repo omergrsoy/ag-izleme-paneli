@@ -18,7 +18,7 @@ export default function Topbar({
     'cihazlar': 'Cihazlar Listesi',
     'baglantilar': 'Ağ Bağlantıları',
     'port-yonetimi': 'Port Yönetimi',
-    'yonlendirme': 'Ağ Keşfi ve Yönlendirme',
+    //'yonlendirme': 'Ağ Keşfi ve Yönlendirme',
     'alarmlar': 'Hata Kayıtları',
     'loglar': 'Log Kayıtları',
     'yedekler': 'Yedekleme & Geri Yükleme',

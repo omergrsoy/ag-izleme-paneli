@@ -257,17 +257,17 @@ app.put('/api/cihazlar/:id', async (req, res) => {
             .input('ram', sql.Int, data.ram)
             .input('sicaklik', sql.Int, data.sicaklik)
             .input('gecikme', sql.Int, data.gecikme)
-            .input('uptime', sql.DateTime, data.uptime)
+            .input('uptime', sql.NVarChar, data.uptime)
             .input('blok', sql.NVarChar, data.blok)
             .input('backbone', sql.Bit, data.backbone)
             .input('sistem', sql.NVarChar, data.sistem)
             .input('commmunity', sql.NVarChar, data.community)
-            .input('guncelleme', sql.DateTime, data.guncelleme)
+            .input('guncelleme', sql.NVarChar, data.guncelleme)
             .input('gecmis', sql.NVarChar, data.gecmis)
-            .input('sonPasif', sql.DateTime, data.sonPasif)
+            .input('sonPasif', sql.NVarChar, data.sonPasif)
             .input('bagliOlduguSwitch', sql.NVarChar, bagliSwitch)
             .query(`UPDATE Cihazlar 
-                SET isim=@isim, tip=@tip, ip=@ip, durum=@durum, cpu=@cpu, ram=@ram, sicaklik=@sicaklik, gecikme=@gecikme, uptime=@uptime blok=@blok, backbone=@backbone, sistem=@sistem, commmunity=@commmunity, guncelleme=@guncelleme, gecmis=@gecmis, sonPasif=@sonPasif, bagliOlduguSwitch=@bagliOlduguSwitch WHERE id=@id`
+                SET isim=@isim, tip=@tip, ip=@ip, durum=@durum, cpu=@cpu, ram=@ram, sicaklik=@sicaklik, gecikme=@gecikme, uptime=@uptime, blok=@blok, backbone=@backbone, sistem=@sistem, commmunity=@commmunity, guncelleme=@guncelleme, gecmis=@gecmis, sonPasif=@sonPasif, bagliOlduguSwitch=@bagliOlduguSwitch WHERE id=@id`
             );
 
         return res.status(200).json({ message: "Cihaz başarıyla güncellendi" });
@@ -415,20 +415,19 @@ app.post('/api/lldp', async (req, res) => {
         const pool = await getPool();
         
         const result = await pool.request()
-            .input('yerel_cihaz', sql.NVarChar, data.yerelCihaz)
-            .input('yerel_port', sql.NVarChar, data.yerelPort)
-            .input('komsu_cihaz', sql.NVarChar, data.komsCihaz)
-            .input('komsu_port', sql.NVarChar, data.komsPort)
+            .input('yerelCihaz', sql.NVarChar, data.yerelCihaz)
+            .input('yerelPort', sql.NVarChar, data.yerelPort)
+            .input('komsCihaz', sql.NVarChar, data.komsCihaz)
+            .input('komsPort', sql.NVarChar, data.komsPort)
             .input('protokol', sql.NVarChar, data.protokol)
             .input('durum', sql.NVarChar, data.durum)
             .query(`
                 INSERT INTO LLDP 
-                (yerel_cihaz, yerel_port, komsu_cihaz, komsu_port, protokol, durum) 
+                (yerelCihaz, yerelPort, komsCihaz, komsPort, protokol, durum) 
                 OUTPUT INSERTED.* VALUES 
-                (@yerel_cihaz, @yerel_port, @komsu_cihaz, @komsu_port, @protokol, @durum)
+                (@yerelCihaz, @yerelPort, @komsCihaz, @komsPort, @protokol, @durum)
             `);
 
-        // Kaydedilen veriyi React'e geri döndür (ID'sini alabilmesi için)
         return res.status(201).json(result.recordset[0]);
     } catch (error) {
         console.error("LLDP ekleme hatası:", error.message);
@@ -444,15 +443,16 @@ app.post('/api/arp', async (req, res) => {
         const result = await pool.request()
             .input('ip_arp', sql.NVarChar, data.ip)
             .input('mac_arp', sql.NVarChar, data.mac)
-            .input('arayuzvlan', sql.NVarChar, data.arayuzvlan)
             .input('arayuzPort', sql.NVarChar, data.arayuzPort || 'Manuel')
+            .input('arayuzvlan', sql.NVarChar, data.arayuzvlan)
+            .input('arp_cihaz', sql.NVarChar, data.arp_cihaz)
             .input('tip', sql.NVarChar, data.tip || 'Statik')
-            .input('cihaz', sql.NVarChar, data.cihaz_adi)
+
             .query(`
                 INSERT INTO ARP 
-                (ip_arp, mac_arp, arayuzvlan, arayuzPort, tip, cihaz) 
+                (ip_arp, mac_arp, arayuzPort, arayuzvlan, arp_cihaz, tip) 
                 OUTPUT INSERTED.* VALUES 
-                (@ip_arp, @mac_arp, @arayuzvlan, @arayuzPort, @tip, @cihaz)
+                (@ip_arp, @mac_arp, @arayuzPort, @arayuzvlan, @arp_cihaz, @tip,)
             `);
 
         // Kaydedilen veriyi React'e geri döndür (ID'sini alabilmesi için)

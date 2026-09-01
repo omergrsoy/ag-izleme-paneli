@@ -28,7 +28,7 @@ export default function Sidebar({ aktifSekme, setAktifSekme, handleSekmeDegistir
         <SidebarTab id="cihazlar" ikon={<Server className="w-4 h-4" />} etiket="Cihazlar Listesi" aktif={aktifSekme === 'cihazlar'} onClick={handleSekmeDegistir} koyuTema={koyuTema} />
         <SidebarTab id="baglantilar" ikon={<Layers className="w-4 h-4" />} etiket="Ağ Bağlantıları" aktif={aktifSekme === 'baglantilar'} onClick={handleSekmeDegistir} koyuTema={koyuTema} />
         <SidebarTab id="port-yonetimi" ikon={<Cable className="w-4 h-4" />} etiket="Port Yönetimi" aktif={aktifSekme === 'port-yonetimi'} onClick={handleSekmeDegistir} koyuTema={koyuTema} />
-        <SidebarTab id="yonlendirme" ikon={<Router className="w-4 h-4" />} etiket="Ağ Keşfi" aktif={aktifSekme === 'yonlendirme'} onClick={handleSekmeDegistir} koyuTema={koyuTema} />
+        {/*<SidebarTab id="yonlendirme" ikon={<Router className="w-4 h-4" />} etiket="Ağ Keşfi" aktif={aktifSekme === 'yonlendirme'} onClick={handleSekmeDegistir} koyuTema={koyuTema} />*/}
         <SidebarTab id="alarmlar" ikon={<ShieldAlert className="w-4 h-4" />} etiket="Hata Kayıtları" aktif={aktifSekme === 'alarmlar'} onClick={handleSekmeDegistir} koyuTema={koyuTema} />
 
         <div className="sidebar-divider"></div>

@@ -41,6 +41,9 @@
   flex-direction: column;
   justify-content: space-between;
   transition: transform 0.2s ease, border-color 0.2s, background-color 0.2s;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 140px;
 }
 .dash-card.dark { background-color: #0f172a; border-color: #1e293b; }
 
@@ -137,12 +140,25 @@
 .access-btn.down { background-color: #fff1f2; }
 .access-btn.down.dark { background-color: rgba(244, 63, 94, 0.05); border-color: rgba(244, 63, 94, 0.1); }
 
-/* Progress Bar (Ağ Skoru ve Portlar) */
-.progress-container { width: 100%; height: 0.375rem; border-radius: 9999px; background-color: rgba(100, 116, 139, 0.2); }
-.progress-fill { height: 100%; border-radius: 9999px; transition: width 0.5s ease; }
-.progress-fill.success { background-color: #10b981; }
-.progress-fill.warning { background-color: #f59e0b; }
-.progress-fill.danger { background-color: #f43f5e; }
+.progress-container {
+  width: 100%;
+  height: 0.375rem; /* h-1.5 */
+  border-radius: 9999px; /* rounded-full */
+  background-color: rgba(100, 116, 139, 0.2);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+}
+
+/* Metin renkleri ile %100 eşleşen Progress Bar renkleri */
+.progress-fill.success { background-color: #10b981; } /* Fiber: Emerald/Yeşil */
+.progress-fill.info    { background-color: #3b82f6; } /* Bakır: Blue/Mavi */
+.progress-fill.warning { background-color: #f59e0b; } /* PoE: Amber/Turuncu-Sarı */
+.progress-fill.danger  { background-color: #f43f5e; } /* Kritik/Rose Kırmızı */
 
 /* --- Bölüm Başlıkları (Section Titles) --- */
 .section-title {

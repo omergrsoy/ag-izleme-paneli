@@ -49,7 +49,7 @@ export default function PortEkleModal({ portEkleModalAcik, setPortEkleModalAcik,
                             <select name="tip" className={`modal-input ${temaSinifi}`}>
                                 <option value="Bakır">Bakır</option>
                                 <option value="Fiber">Fiber</option>
-                                <option value="Ethernet">Ethernet</option>
+                                <option value="PoE">PoE</option>
                             </select>
                         </div>
                         <div>

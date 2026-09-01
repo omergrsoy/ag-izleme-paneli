@@ -40,7 +40,7 @@ export default function PortYonetimi({
                         <option value="Pasif">Pasif</option>
                     </select>
                     
-                    <select value={portSiralama} onChange={e => setPortSiralama(e.target.value)} className={`filtre-select primary ${temaSinifi}`}>
+                    <select value={portSiralama} onChange={e => setPortSiralama(e.target.value)} className={`filtre-select ${temaSinifi}`}>
                         <option value="port">Port Adına Göre</option>
                         <option value="cihaz">Cihaz İsmine Göre</option>
                         <option value="tip">Tipe Göre</option>

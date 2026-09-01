@@ -75,7 +75,7 @@ export default function CihazDuzenleModal({ cihazlar, cihazDuzenleModal, setCiha
                     </div>
                     <div>
                         <label className="modal-label">SNMP Community</label>
-                        <input required name="community" 
+                        <input required name="commmunity" 
                         defaultValue={cihazDuzenleModal.commmunity || cihazDuzenleModal.community || 'public_lhu'} className={`modal-input mono ${temaSinifi}`} />
                     </div>
                 </div>

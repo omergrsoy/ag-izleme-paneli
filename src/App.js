@@ -41,7 +41,7 @@ const sekmeBasliklari = {
   'cihazlar': 'Cihazlar Listesi',
   'baglantilar': 'Ağ Bağlantıları',
   'port-yonetimi': 'Port Yönetimi',
-  'yonlendirme': 'Ağ Keşfi ve Yönlendirme',
+  //'yonlendirme': 'Ağ Keşfi ve Yönlendirme',
   'alarmlar': 'Hata Kayıtları',
   'loglar': 'Log Kayıtları',
   'yedekler': 'Yedekleme & Geri Yükleme',
@@ -393,7 +393,7 @@ export default function App() {
     const d = new Date();
     const tarihStr = `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}T${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}:${d.getSeconds().toString().padStart(2, '0')}`;
     const yeniLog = {
-      id: Date.now(),
+      id: Math.floor(Math.random() * 1000000),
       tarih: tarihStr,
       kullanici: kullaniciRol === 'admin' ? 'Admin' : 'Stajyer',
       eylem: eylem,
@@ -410,30 +410,35 @@ export default function App() {
   const cihazEkleKaydet = async (e) => {
     e.preventDefault();
     const form = e.target;
+
     const rndCpu = Math.floor(Math.random() * 20) + 10;
     const rndRam = Math.floor(Math.random() * 30) + 20;
     const rndSicaklik = Math.floor(Math.random() * 15) + 35;
 
+    const secilenBaglanti = form.bagliOlduguSwitch?.value || 'Yok';
+    const omurgaMi = secilenBaglanti === 'Yok';
+
     const yeniCihaz = {
-      id: Date.now(),
+      id: Math.floor(Math.random() * 1000000),
       isim: form.isim?.value || form.cihaz_adi?.value || 'Bilinmeyen Cihaz',
-      ip: form.ip?.value || '0.0.0.0',
+      ip: form.ip?.value || 'Bilinmeyen IP',
       tip: form.tip?.value || 'Bilinmeyen Cihaz Tipi',
       durum: 'Aktif',
-      x: 50, y: 50,
+      x: 50,
+      y: 50,
       cpu: rndCpu,
       ram: rndRam,
       sicaklik: rndSicaklik,
       gecikme: 10,
       uptime: '0 Saat',
       blok: form.blok?.value || 'Bilinmeyen Blok',
-      backbone: false,
+      backbone: omurgaMi,
       sistem: form.sistem?.value,
-      community: form.community.value || 'Bilinmeyen Community',
+      community: form.commmunity.value || 'Bilinmeyen Community',
       guncelleme: 'Anlık',
       gecmis: 'Yeni kayıt',
       sonPasif: 'Yeni',
-      bagliOlduguSwitch: form.bagliOlduguSwitch ? form.bagliOlduguSwitch?.value : 'Yok'
+      bagliOlduguSwitch: omurgaMi ? 'Dış Hat' : secilenBaglanti
     };
 
     setCihazlar(prev => [...prev, yeniCihaz]);
@@ -457,7 +462,14 @@ export default function App() {
   const cihazDuzenleKaydet = async (e) => {
     e.preventDefault();
     const form = e.target;
-    const guncel = { ...cihazDuzenleModal, isim: form.isim.value, ip: form.ip.value, tip: form.tip.value, blok: form.blok.value, sistem: form.sistem.value, community: form.community.value };
+
+    const secilenBaglanti = form.bagliOlduguSwitch?.value || 'Yok';
+    const omurgaMi = secilenBaglanti === 'Yok';
+
+    const guncel = {
+      ...cihazDuzenleModal, isim: form.isim.value, ip: form.ip.value, backbone: omurgaMi, bagliOlduguSwitch: omurgaMi ? 'Dış Hat' : secilenBaglanti,
+      tip: form.tip.value, blok: form.blok.value, sistem: form.sistem.value, commmunity: form.commmunity.value
+    };
 
     try {
       await apiIstegiYap(`/cihazlar/${guncel.id}`, 'PUT', guncel);
@@ -511,7 +523,7 @@ export default function App() {
   const yedekEkleKaydet = async (e) => {
     e.preventDefault();
     const form = e.target;
-    const geciciId = Date.now();
+    const geciciId = Math.floor(Math.random() * 1000000);
     const now = new Date();
 
     const yeniYedek = {
@@ -577,7 +589,7 @@ export default function App() {
     e.preventDefault();
     const form = e.target;
     const now = new Date();
-    const geciciId = Date.now();
+    const geciciId = Math.floor(Math.random() * 1000000);
 
     const yeniAlarm = {
       id: geciciId,
@@ -586,7 +598,8 @@ export default function App() {
       seviye: form.seviye.value,
       tarih: now.toLocaleDateString('tr-TR'),
       zaman: now.toLocaleTimeString('tr-TR'),
-      aktif: 1
+      aktif: 1,
+      tip: 'Manuel'
     };
 
     setAlarmlar(prev => [yeniAlarm, ...prev]);
@@ -749,7 +762,7 @@ export default function App() {
     e.preventDefault();
     const form = e.target;
     const yeniLLDP = {
-      id: Date.now(),
+      id: Math.floor(Math.random() * 1000000),
       yerelCihaz: form.yerelCihaz.value,
       yerelPort: form.yerelPort.value,
       komsCihaz: form.komsCihaz.value,
@@ -764,12 +777,12 @@ export default function App() {
 
     // LLDP Opsiyonel POST isteği güncellemesi (App.js)
     try {
-        const res = await fetch(`${API_BASE_URL}/lldp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(yeniLLDP) });
-        if(res.ok) {
-            const dbLLDP = await res.json();
-            // SQL'den gelen gerçek ID'yi güncelle
-            setLldpVerileri(prev => prev.map(l => l.id === yeniLLDP.id ? { ...l, id: dbLLDP.id || dbLLDP.ID } : l));
-        }
+      const res = await fetch(`${API_BASE_URL}/lldp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(yeniLLDP) });
+      if (res.ok) {
+        const dbLLDP = await res.json();
+        // SQL'den gelen gerçek ID'yi güncelle
+        setLldpVerileri(prev => prev.map(l => l.id === yeniLLDP.id ? { ...l, id: dbLLDP.id || dbLLDP.ID } : l));
+      }
     } catch (err) { console.error("LLDP Ekleme Hatası:", err); }
   };
 
@@ -778,12 +791,12 @@ export default function App() {
     e.preventDefault();
     const form = e.target;
     const yeniARP = {
-      id: Date.now(),
+      id: Math.floor(Math.random() * 1000000),
       ip: form.ip.value,
       mac: form.mac.value,
       cihaz_adi: form.cihaz.value,
       arayuzvlan: form.arayuzvlan.value,
-      arayuzPort: 'Manuel', // Statik kayıt olduğu için
+      arayuzPort: form.arayuzPort?.value || 'Bilinmeyen ARP',
       tip: form.tip.value
     };
 
@@ -793,12 +806,12 @@ export default function App() {
 
     // ARP Opsiyonel POST isteği güncellemesi (App.js)
     try {
-        const res = await fetch(`${API_BASE_URL}/arp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(yeniARP) });
-        if(res.ok) {
-            const dbARP = await res.json();
-            // SQL'den gelen gerçek ID'yi güncelle
-            setArpVerileri(prev => prev.map(a => a.id === yeniARP.id ? { ...a, id: dbARP.id || dbARP.ID } : a));
-        }
+      const res = await fetch(`${API_BASE_URL}/arp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(yeniARP) });
+      if (res.ok) {
+        const dbARP = await res.json();
+        // SQL'den gelen gerçek ID'yi güncelle
+        setArpVerileri(prev => prev.map(a => a.id === yeniARP.id ? { ...a, id: dbARP.id || dbARP.ID } : a));
+      }
     } catch (err) { console.error("ARP Ekleme Hatası:", err); }
   };
 
@@ -925,7 +938,7 @@ export default function App() {
         />
       )}
 
-      {aktifSekme === 'yonlendirme' && (
+      {/*{aktifSekme === 'yonlendirme' && (
         <Yonlendirme
           filtreliLLDP={filtreliLLDP}
           filtreliARP={filtreliARP}
@@ -942,7 +955,7 @@ export default function App() {
           setlldpEkleModalAcik={setlldpEkleModalAcik}
           setarpEkleModalAcik={setarpEkleModalAcik}
         />
-      )}
+      )}*/}
 
       {aktifSekme === 'alarmlar' && (
         <HataKayitlari
@@ -1107,6 +1120,7 @@ export default function App() {
           setlldpEkleModalAcik={setlldpEkleModalAcik}
           lldpEkleKaydet={lldpEkleKaydet}
           cihazlar={cihazlar}
+          portlar={portlar}
           koyuTema={koyuTema}
         />
       )}
@@ -1117,6 +1131,7 @@ export default function App() {
           setarpEkleModalAcik={setarpEkleModalAcik}
           arpEkleKaydet={arpEkleKaydet}
           cihazlar={cihazlar}
+          portlar={portlar}
           koyuTema={koyuTema}
         />
       )}

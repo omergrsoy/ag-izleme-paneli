@@ -67,7 +67,7 @@ export default function CihazEkleModal({ cihazEkleModalAcik, setCihazEkleModalAc
                     </div>
                     <div>
                         <label className="modal-label">SNMP Community</label>
-                        <input required name="community" defaultValue="public_lhu" className={`modal-input mono ${temaSinifi}`} />
+                        <input required name="commmunity" defaultValue="public_lhu" className={`modal-input mono ${temaSinifi}`} />
                     </div>
                 </div>
 

@@ -51,21 +51,57 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Şık ve İnce Scrollbar (Kaydırma Çubuğu) Tasarımı */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;   /* İdeal genişlik */
+  height: 8px;  /* Yatay kaydırma yüksekliği */
 }
 
 ::-webkit-scrollbar-track {
   background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.3);
   border-radius: 9999px;
 }
 
+/* --- AYDINLIK TEMA (Light Mode) --- */
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1; /* Slate 300 - Aydınlıkta net görünür */
+  border-radius: 9999px;
+  border: 2px solid transparent; /* İç tarafta dolgu hissi yaratır */
+  background-clip: content-box;
+  transition: background-color 0.2s ease;
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.5);
+  background-color: #64748b; /* Slate 500 - Üzerine gelince belirginleşir */
+}
+
+/* --- KARANLIK TEMA (Dark Mode) --- */
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #334155; /* Slate 700 - Koyu arka planda şık ve net durur */
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: #64748b; /* Slate 500 - Koyu temada hover rengi */
+}
+
+/* Firefox için Standart Uyum */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dark * {
+  scrollbar-color: #334155 transparent;
+}
+
+/* Grafiklerinizin taşmasını ve ekranı bozmasını KESİN olarak engeller */
+.recharts-responsive-container,
+.recharts-wrapper {
+    min-width: 0 !important;
+    min-height: 0 !important;
+}
+
+/* Tüm ana layout'u koruma kalkanı */
+.layout-content-wrapper {
+    min-width: 0 !important;
+    overflow-x: hidden;
 }

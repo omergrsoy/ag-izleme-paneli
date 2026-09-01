@@ -170,7 +170,7 @@ export default function Yonlendirme({
                                                         className="device-link" 
                                                         onClick={() => setSeciliCihazModal(cihazlar.find(c => (c.isim || c.cihaz_adi) === (a.cihaz_adi || a.cihaz)))}
                                                     >
-                                                        ({a.cihaz_adi || a.cihaz})
+                                                        ({a.cihaz_adi || a.cihaz || a.arp_cihaz})
                                                     </span>
                                                 </div>
                                             </td>

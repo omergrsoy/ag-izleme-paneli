@@ -21,6 +21,7 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0; /* KRİTİK: İçeriğin dışarı taşmasını ve Sidebar'ı ezmesini engeller */
   position: relative;
 }
 
@@ -28,6 +29,12 @@
 .layout-main-area {
   flex: 1 1 0%;
   overflow-y: auto;
+  overflow-x: hidden; /* KRİTİK: Yatayda ana ekranın taşmasını engeller */
   padding: 2rem; /* p-8 */
   position: relative;
+}
+
+/* Sayfa içlerindeki büyük tabloların kendi içinde scroll olabilmesi için */
+.layout-main-area > * {
+  max-width: 100%;
 }
