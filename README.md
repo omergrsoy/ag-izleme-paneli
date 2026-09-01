@@ -1,4 +1,4 @@
-# Ağ İzleme Paneli
+# Merkezi-Ag-Izleme-ve-Topoloji-Yonetim-Sistemi
 
 React tabanlı ağ izleme arayüzü ve SQL Server kullanan Express API'si.
 
